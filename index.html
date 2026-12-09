@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Portal - Airport Lost Luggage Tracking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="logo-area">
+            <img src="images.jpeg" alt="KCA Logo" class="logo-img">
+            <div>
+                <h2>KCA UNIVERSITY</h2>
+                <p>Mobile-Based Airport Lost Luggage Tracking System | Student: Helgy Kinyua (24/06119)</p>
+            </div>
+        </div>
+        <a href="staff.html" class="nav-link">Staff Portal →</a>
+    </header>
+
+    <main class="main-container">
+        <section class="module-card">
+            <div class="card-header">
+                <h3>📱 Passenger Mobile Screen (REQ-1)</h3>
+            </div>
+
+            <form id="passengerForm" class="app-form">
+                <div class="form-group">
+                    <label for="passengerName">Full Name</label>
+                    <input type="text" id="passengerName" placeholder="e.g. John Kamau" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="flightNumber">Flight Number</label>
+                    <input type="text" id="flightNumber" placeholder="e.g. KQ 100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="bagType">Bag Type</label>
+                    <select id="bagType" required>
+                        <option value="">-- Select Type --</option>
+                        <option value="Suitcase">Suitcase</option>
+                        <option value="Backpack">Backpack</option>
+                        <option value="Duffel Bag">Duffel Bag</option>
+                        <option value="Handbag">Handbag</option>
+                        <option value="Laptop Bag">Laptop Bag</option>
+                        <option value="Box / Parcel">Box / Parcel</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bagColor">Color</label>
+                    <select id="bagColor" required>
+                        <option value="">-- Select Color --</option>
+                        <option value="Black">Black</option>
+                        <option value="Red">Red</option>
+                        <option value="Blue">Blue</option>
+                        <option value="Navy Blue">Navy Blue</option>
+                        <option value="Silver">Silver</option>
+                        <option value="Grey">Grey</option>
+                        <option value="Green">Green</option>
+                        <option value="Yellow">Yellow</option>
+                        <option value="Brown">Brown</option>
+                        <option value="Orange">Orange</option>
+                        <option value="Pink">Pink</option>
+                        <option value="Purple">Purple</option>
+                        <option value="White">White</option>
+                        <option value="Multi-colored">Multi-colored</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Detailed Description</label>
+                    <textarea id="description" rows="3" placeholder="Mention brand, tags, stickers, or unique marks..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Submit Report</button>
+            </form>
+
+            <div class="passenger-status-view">
+                <h4>Status Tracking & Alerts</h4>
+                <p>Current Status: <span id="currentStatusLabel" class="badge badge-pending">No Active Report</span></p>
+                
+                <div id="notificationAlert" class="alert alert-info hidden">
+                    <strong>🔔 Notification (REQ-3):</strong>
+                    <p id="notificationMessage" style="margin: 5px 0 0 0;"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

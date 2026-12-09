@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard - Airport Lost Luggage Tracking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="logo-area">
+            <img src="images.jpeg" alt="KCA Logo" class="logo-img">
+            <div>
+                <h2>KCA UNIVERSITY — STAFF PORTAL</h2>
+                <p>Airport Baggage Operations & Recovery Management</p>
+            </div>
+        </div>
+        <a href="index.html" class="nav-link">← Passenger View</a>
+    </header>
+
+    <main class="staff-container">
+        
+        <section id="staffLoginCard" class="module-card" style="max-width: 400px; margin: 40px auto;">
+            <div class="card-header">
+                <h3>🔒 Staff Authentication</h3>
+            </div>
+            <form id="staffLoginForm" class="app-form">
+                <div class="form-group">
+                    <label for="staffPin">Enter Staff Access PIN (Demo PIN: 1234)</label>
+                    <input type="password" id="staffPin" placeholder="Enter PIN" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Access Dashboard</button>
+            </form>
+        </section>
+
+        <!-- Staff Dashboard (Hidden until PIN entered) -->
+        <section id="staffDashboardCard" class="module-card hidden">
+            <div class="card-header">
+                <h3>💻 Airport Staff Dashboard (REQ-2)</h3>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="searchBar" placeholder="Search by passenger name or flight number...">
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Passenger & Flight</th>
+                            <th>Luggage Details</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportsTableBody">
+                        <!-- Populated dynamically via script.js -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="recoveryActionArea" class="recovery-form-area hidden">
+                <h4>Log Recovery Details</h4>
+                <form id="recoveryForm" class="app-form">
+                    <input type="hidden" id="selectedReportId">
+                    <div class="form-group">
+                        <label for="pickupLocation">Pickup Assignment Location</label>
+                        <input type="text" id="pickupLocation" placeholder="e.g. Terminal 1A, Baggage Claim Desk 3" required>
+                    </div>
+                    <button type="submit" class="btn btn-success">Mark Found & Alert Passenger</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
